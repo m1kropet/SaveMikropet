@@ -25,7 +25,7 @@
       case 'boom': case 'impact': case 'blocked': return { t: ev.t, x: r2(ev.x), z: r2(ev.z), r: ev.r, kind: ev.kind, crit: ev.crit };
       case 'freeze': case 'stun': case 'heal': case 'summon': case 'enrage': case 'spawn': case 'leak': case 'shield': return { t: ev.t, e: enemyRef(ev.e) };
       case 'die': return { t: 'die', e: enemyRef(ev.e), reward: ev.reward, bonus: ev.bonus };
-      case 'wave': return { t: 'wave', n: ev.n, boss: ev.boss };
+      case 'wave': return { t: 'wave', n: ev.n, boss: ev.boss, bonus: ev.bonus };
       case 'waveClear': return { t: 'waveClear', n: ev.n, bonus: ev.bonus, income: ev.income };
       case 'obstacle': return { t: 'obstacle', o: { kind: ev.o.kind, x: ev.o.x, z: ev.o.z } };
       case 'car': case 'carGone': case 'carBoom': return { t: ev.t, car: { id: ev.car.id, x: r2(ev.car.x), z: r2(ev.car.z), tank: ev.car.tank } };

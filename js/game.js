@@ -284,9 +284,9 @@
           case 'leak': A.play('leak', 150); break;
           case 'wave':
             A.play(ev.boss ? 'boss' : 'wave');
-            this.announce(ev.boss ? 'Ковтоп приближается' : 'Волна ' + ev.n, ev.boss ? 'На телевизоре — сколько секунд ему идти до микропета. Призывает Тимоти и звереет на половине здоровья' : this.waveNote(ev.n));
+            { const plus = ev.bonus ? '+' + Math.ceil(ev.bonus / Math.max(1, this.field.players.length)) + ' монет · ' : ''; this.announce(ev.boss ? 'Ковтоп приближается' : 'Волна ' + ev.n, plus + (ev.boss ? 'На телевизоре — сколько секунд ему идти до микропета. Призывает Тимоти и звереет на половине здоровья' : this.waveNote(ev.n))); }
             break;
-          case 'waveClear': A.play('clear'); this.setHint('Волна ' + ev.n + ' отбита: +' + Math.ceil(ev.bonus / Math.max(1, this.field.players.length)) + ' монет'); break;
+          case 'waveClear': A.play('clear'); this.setHint('Волна ' + ev.n + ' отбита'); break;
           case 'piggyTotal': A.play('buy', 200); this.setHint('Свинки принесли +' + ev.amount + ' монет'); break;
           case 'obstacle': this.setHint('Появилось препятствие: ' + K.OBSTACLES[ev.o.kind].name.toLowerCase() + '. Оно закрывает место и обзор башням.', 5); break;
           case 'spawn': this.noticeType(ev.e); break;
@@ -319,13 +319,13 @@
       let head, it;
       if (active) {
         const alive = f.enemies.filter(e => !e.dead).length;
-        head = `<b>Волна ${n}</b> · на поле ${alive} · за волну <span class="coin mcoin">+${share(f.peekWave(n).bonus)}</span>`;
+        head = `<b>Волна ${n}</b> · на поле ${alive}${n < f.finalWave ? ` · за следующую <span class="coin mcoin">+${share(f.peekWave(n + 1).bonus)}</span>` : ''}`;
         it = intel(n + 1);
         if (!it.text) it.text = 'это последняя волна — держитесь!';
         else it.text = 'дальше: ' + it.text;
       } else {
         const auto = f.autoWave && f.autoTimer > 0 ? ` · старт через ${Math.ceil(f.autoTimer)} с` : '';
-        head = `<b>Впереди волна ${n}</b> · за неё <span class="coin mcoin">+${share(f.peekWave(n).bonus)}</span>${auto}`;
+        head = `<b>Впереди волна ${n}</b> · при старте <span class="coin mcoin">+${share(f.peekWave(n).bonus)}</span>${auto}`;
         it = intel(n);
         it.text = it.text ? 'состав: ' + it.text : '';
       }

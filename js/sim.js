@@ -617,7 +617,9 @@
       const w = genWave(this.diffKey, this.waveNum, this.seed, this.map);
       this.active.push({ n: w.n, spawns: w.spawns, idx: 0, t: 0, remaining: w.spawns.length, bonus: w.bonus, boss: w.boss });
       this.autoTimer = -1;
-      this.emit({ t: 'wave', n: w.n, boss: w.boss });
+      // монеты за волну — сразу при её начале (а не после того, как волна отбита)
+      this.gainShared(w.bonus);
+      this.emit({ t: 'wave', n: w.n, boss: w.boss, bonus: w.bonus });
       // Свинки приносят деньги в самом начале каждой новой волны
       let income = 0;
       for (const t of this.towers) {
@@ -1243,7 +1245,6 @@
           if (!this.rewarded.has(w.n)) {
             this.rewarded.add(w.n);
             this.wavesCleared++;
-            this.gainShared(w.bonus);
             this.emit({ t: 'waveClear', n: w.n, bonus: w.bonus, income: 0 });
             if (w.n % 4 === 0 && w.n !== this.finalWave) { this.spawnObstacle(w.n); if (w.n >= 20) this.spawnObstacle(w.n); }
             if (w.n === this.finalWave && this.hp > 0) { this.finish('win'); }

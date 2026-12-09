@@ -1,0 +1,14 @@
+/* SaveMikropet visual refinement — preserves the hotel/brass/mint identity. */
+:root{--line-soft:rgba(201,163,90,.22);--surface-glass:linear-gradient(145deg,rgba(38,29,20,.96),rgba(17,13,10,.96))}
+body{background:radial-gradient(ellipse at 50% 8%,rgba(108,76,38,.16),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(29,111,91,.10),transparent 38%),#050404}
+.frame{box-shadow:0 0 0 1px rgba(201,163,90,.18),0 26px 90px rgba(0,0,0,.72);isolation:isolate}
+.btn,.pick,.chip,.pchip,.card,.stat,.notice,.topbar{transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn{position:relative;overflow:hidden;border-color:rgba(201,163,90,.28);box-shadow:inset 0 1px 0 rgba(255,235,190,.07),0 3px 10px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.brass{background:linear-gradient(180deg,#e5c77f 0%,#c59a4c 55%,#9b7132 100%);border-color:#f0d99e;box-shadow:inset 0 1px 0 rgba(255,255,230,.58),0 4px 0 #5c3c17,0 8px 18px rgba(0,0,0,.28)}
+.card,.pick,.stat{background-image:linear-gradient(145deg,rgba(255,255,255,.018),transparent 58%);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.pick.on{background:linear-gradient(145deg,rgba(66,49,26,.88),rgba(29,24,17,.96));border-color:var(--brass-hi);box-shadow:inset 0 0 0 1px rgba(236,209,143,.25),0 0 18px rgba(201,163,90,.09)}
+:focus-visible{outline:2px solid var(--pet);outline-offset:3px}
+@media(hover:hover){.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.3)}.pick:hover:not([disabled]),.chip:hover,.pchip:hover{border-color:rgba(236,209,143,.62)}}
+@media(max-width:420px){.frame{box-shadow:none}.menu-main{padding-left:1em;padding-right:1em}.pick{padding:.55em .6em}}
+@media(prefers-reduced-motion:reduce){.btn,.pick,.chip,.pchip,.card,.stat,.notice{transition:none}}

@@ -1,3 +1,9 @@
+<meta name="theme-color" content="#0b0a09">
+<meta name="application-name" content="SaveMikropet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/visual-polish.css">
 <title>Защити микропета от ковтопа</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Lobster&family=Rubik:wght@400;500;600;700;800;900&display=swap">
@@ -759,3 +765,9 @@ input[type=text]:focus { outline: none; border-color: #f0b850; box-shadow: inset
 <script src="js/game.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/main.js"></script>
+
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('PWA service worker:', err)));
+}
+</script>

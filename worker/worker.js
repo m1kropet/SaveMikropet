@@ -7,7 +7,7 @@ import '../js/netproto.js';
 import { createHub } from '../server/hub.js';
 
 const K = globalThis.KV;
-const wrapHtml = html => '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>' + html + '</body></html>';
+const wrapHtml = html => '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>' + html + '<script src="/js/update.js" defer></script></body></html>';
 
 export class GameHub {
   constructor(state, env) {
@@ -45,10 +45,15 @@ export default {
       return new Response('globalThis.KV = globalThis.KV || {}; globalThis.KV.CONFIG = ' + JSON.stringify(cfg) + ';', { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
     if (url.pathname === '/' || url.pathname === '/index.html') {
-      // Assets отдаёт index.html по адресу «/», а «/index.html» перенаправляет на «/» — берём сразу «/»
+      // Assets отдаёт index.html по адресу «/» — добавляем проверку обновлений в оболочку.
       const res = await env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET' }));
       if (!res.ok) return res;
-      return new Response(wrapHtml(await res.text()), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
+      return new Response(wrapHtml(await res.text()), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+    }
+    if (url.pathname === '/version.json') {
+      const response = await env.ASSETS.fetch(new Request(new URL('/version.json', url), request));
+      if (!response.ok) return response;
+      return new Response(response.body, { status: response.status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
     return env.ASSETS.fetch(request);
   }

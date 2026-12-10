@@ -24,6 +24,8 @@ jobs:
           node-version: 22
       - name: Run tests
         run: npm test
+      - name: Create update version marker
+        run: printf '{"version":"%s"}\n' "$GITHUB_SHA" > version.json
       - name: Deploy Worker and static assets
         uses: cloudflare/wrangler-action@v3
         with:

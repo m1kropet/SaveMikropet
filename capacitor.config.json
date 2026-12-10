@@ -1,0 +1,10 @@
+{
+  "appId": "com.mikropet.savemikropet",
+  "appName": "SaveMikropet",
+  "webDir": "www",
+  "server": {
+    "url": "https://savemikropet.savemikropet.workers.dev/",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
